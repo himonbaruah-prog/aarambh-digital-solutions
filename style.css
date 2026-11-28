@@ -10,3 +10,8 @@
 .whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 28px #102b214a}
 .whatsapp-float svg{width:21px;height:21px;fill:currentColor;flex:none}
 @media(max-width:640px){.whatsapp-float{right:14px;bottom:14px;padding:12px 15px;font-size:11px}.whatsapp-float svg{width:20px;height:20px}}
+
+/* AniVerse live portfolio project */
+.projects{grid-template-columns:repeat(3,minmax(0,1fr))}.project-card{min-width:0}.project-aniverse{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 48%,#263d70 0,#101b35 48%,#090f1d 100%);color:#fff;isolation:isolate}.project-aniverse:after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#477de833,transparent 55%);z-index:-1}.project-aniverse small,.project-aniverse label{color:#c2d4ff}.aniverse-art{height:175px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;gap:5px}.aniverse-orbit{position:absolute;width:175px;height:105px;border:1px solid #7fa6ff88;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 28px #3268d844}.aniverse-mark{font-size:23px;color:#b7ceff;letter-spacing:.18em}.aniverse-art b{font:800 25px var(--display);letter-spacing:.14em}.aniverse-art i{font:700 7px var(--body);letter-spacing:.24em;color:#91aee8;font-style:normal}.project-links{display:flex;gap:16px;margin-top:8px}.project-links a{font-size:10px;font-weight:700;color:var(--blue)}.project-links a:hover{text-decoration:underline}.disclaimer{margin-top:25px}
+@media(max-width:800px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.projects{grid-template-columns:1fr}.project-aniverse{height:255px}}
