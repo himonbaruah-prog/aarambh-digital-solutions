@@ -33,9 +33,13 @@ using (published = true);
 -- The admins table has no public policies; never expose the service-role key.
 
 insert into public.projects (title, category, description, project_url)
-values
-('AniVerse — Anime Discovery','Entertainment','A live anime discovery website with catalogue and watchlist features.','https://himonbaruah-prog.github.io/anime-website/'),
-('Modern Storefront','Websites','Interactive sample shop with product cards and a working demo cart.','https://himonbaruah-prog.github.io/aarambh-digital-solutions/demos/modern-storefront.html'),
-('Greenleaf Local Business','Business','Sample local business site with services and enquiry form demo.','https://himonbaruah-prog.github.io/aarambh-digital-solutions/demos/local-business.html'),
-('Form & Field Design Studio','Design','Interactive design portfolio with category filters and a copyable colour palette.','https://himonbaruah-prog.github.io/aarambh-digital-solutions/demos/design-studio.html')
-on conflict do nothing;
+select seed.title, seed.category, seed.description, seed.project_url
+from (values
+  ('AniVerse — Anime Discovery','Entertainment','A live anime discovery website with catalogue and watchlist features.','https://himonbaruah-prog.github.io/anime-website/'),
+  ('Modern Storefront','Websites','Interactive sample shop with product cards and a working demo cart.','https://himonbaruah-prog.github.io/aarambh-digital-solutions/demos/modern-storefront.html'),
+  ('Greenleaf Local Business','Business','Sample local business site with services and enquiry form demo.','https://himonbaruah-prog.github.io/aarambh-digital-solutions/demos/local-business.html'),
+  ('Form & Field Design Studio','Design','Interactive design portfolio with category filters and a copyable colour palette.','https://himonbaruah-prog.github.io/aarambh-digital-solutions/demos/design-studio.html')
+) as seed(title, category, description, project_url)
+where not exists (
+  select 1 from public.projects existing where existing.title = seed.title
+);
