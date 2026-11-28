@@ -55,7 +55,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
       const cat = document.createElement('span'); cat.className = 'portfolio-category'; cat.textContent = p.category;
       info.append(name,desc,cat);
       if (p.link) {
-        const link = document.createElement('a'); link.href = p.link; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'portfolio-link'; link.textContent = 'View project ↗'; info.append(link);
+        const link = document.createElement('a'); link.href = p.link; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'portfolio-link'; link.textContent = 'View project ↗'; link.setAttribute('aria-label', 'View project: ' + p.title); info.append(link);
       }
       card.append(art,info); grid.append(card);
     });
