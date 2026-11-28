@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Login | AARAMBH Digital Solutions</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.admin-shell{max-width:760px;margin:70px auto;padding:24px}.admin-card{background:#fff;border:1px solid #e1e7f0;border-radius:14px;padding:26px;box-shadow:0 12px 35px #14284b0d}.admin-card h1{font-size:27px;margin:0 0 8px}.admin-card p{color:#64748b;font-size:14px}.admin-form{display:grid;gap:12px;margin-top:22px}.admin-form label{font-size:13px;font-weight:700}.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:12px;border:1px solid #d6deea;border-radius:7px;font:inherit}.admin-form button,.admin-btn{border:0;border-radius:7px;padding:11px 16px;background:#245bd6;color:white;font-weight:700;cursor:pointer}.admin-btn.secondary{background:#e9eef6;color:#20304a}.admin-btn.danger{background:#a83232}.admin-row{display:flex;gap:10px;flex-wrap:wrap}.admin-project{border:1px solid #e1e7f0;border-radius:9px;padding:15px;margin:12px 0}.admin-project h3{margin:0 0 5px}.admin-project p{margin:5px 0 12px}.admin-status{font-size:13px;margin-top:12px;color:#245bd6;min-height:20px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.admin-hidden{display:none!important}.admin-back{display:inline-block;margin-bottom:18px;color:#245bd6;text-decoration:none;font-weight:700}@media(max-width:600px){.admin-shell{margin:28px auto;padding:14px}.admin-card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="admin-shell">
+<a class="admin-back" href="index.html">← Back to website</a>
+<section class="admin-card" id="loginPanel">
+<div class="eyebrow">PRIVATE AREA</div><h1>Admin login</h1><p>Sign in with the authorised administrator account to manage portfolio projects.</p>
+<form class="admin-form" id="loginForm">
+<label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button type="submit">Sign in securely</button>
+</form><div class="admin-status" id="loginStatus" role="status"></div>
+</section>
+<section class="admin-card admin-hidden" id="dashboard">
+<div class="admin-top"><div><div class="eyebrow">PROJECT MANAGER</div><h1>Manage projects</h1><p>Only authorised admins can make changes.</p></div><button class="admin-btn secondary" id="logoutBtn">Sign out</button></div>
+<form class="admin-form" id="projectForm">
+<input id="projectId" type="hidden">
+<label for="title">Project title</label><input id="title" maxlength="90" required>
+<label for="category">Category</label><select id="category"><option>Websites</option><option>Entertainment</option><option>Business</option><option>Design</option></select>
+<label for="description">Description</label><textarea id="description" maxlength="240" rows="3" required></textarea>
+<label for="imageUrl">Image URL (optional)</label><input id="imageUrl" type="url" placeholder="https://...">
+<label for="projectUrl">Project URL</label><input id="projectUrl" type="url" placeholder="https://..." required>
+<label><input id="published" type="checkbox" checked style="width:auto"> Visible on public website</label>
+<div class="admin-row"><button type="submit" class="admin-btn" id="saveBtn">Save project</button><button type="button" class="admin-btn secondary" id="resetBtn">Clear form</button></div>
+</form><div class="admin-status" id="dashboardStatus" role="status"></div>
+<hr style="border:0;border-top:1px solid #e1e7f0;margin:25px 0">
+<h2 style="font-size:20px">Existing projects</h2><div id="projectList"></div>
+</section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="backend-config.js"></script>
+<script src="admin.js?v=1"></script>
+</body></html>
