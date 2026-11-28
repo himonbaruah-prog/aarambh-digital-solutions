@@ -11,68 +11,83 @@ mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () 
 document.getElementById('year').textContent = new Date().getFullYear();
 
 
-// Project category filters and browser-local project manager.
+
+/* Interactive portfolio categories and browser-local project manager */
 (() => {
-  const grid = document.querySelector('#work .projects');
-  const filterBar = document.getElementById('projectCategories');
-  const manageButton = document.getElementById('manageProjectsBtn');
-  const form = document.getElementById('projectAdminForm');
-  if (!grid || !filterBar || !manageButton || !form) return;
-  const storageKey = 'aarambh-local-projects-v1';
-  const cards = () => Array.from(grid.querySelectorAll('.project-card'));
-  function applyFilter(category) {
-    filterBar.querySelectorAll('[data-category]').forEach(button => button.classList.toggle('active', button.dataset.category === category));
-    cards().forEach(card => { card.hidden = category !== 'all' && card.dataset.projectCategory !== category; });
+  const grid = document.getElementById('projectGrid');
+  const tabs = document.getElementById('categoryTabs');
+  const panel = document.getElementById('managerPanel');
+  const toggle = document.getElementById('managerToggle');
+  const form = document.getElementById('projectForm');
+  if (!grid || !tabs || !panel || !toggle || !form) return;
+  const key = 'aarambh-projects-v2';
+  const starterProjects = [
+    {title:'AniVerse — Anime Discovery',category:'Entertainment',description:'A live anime discovery website with catalogue and watchlist features.',link:'https://himonbaruah-prog.github.io/anime-website/',image:'',live:true},
+    {title:'Modern Storefront',category:'Websites',description:'A modern storefront website concept for an online retail brand.',link:'',image:''},
+    {title:'Local Business Website',category:'Business',description:'A clean website concept for a local service-based business.',link:'',image:''}
+  ];
+  let projects = starterProjects.slice();
+  try {
+    const stored = JSON.parse(localStorage.getItem(key) || 'null');
+    if (Array.isArray(stored)) projects = starterProjects.concat(stored);
+  } catch (_) {}
+  let active = 'All';
+  function render() {
+    grid.replaceChildren();
+    const shown = projects.filter(p => active === 'All' || p.category === active);
+    shown.forEach(p => {
+      const card = document.createElement('article');
+      card.className = 'portfolio-card';
+      const art = document.createElement('div');
+      art.className = 'portfolio-art' + (p.live ? ' aniverse-card' : '');
+      if (p.image) {
+        const img = document.createElement('img'); img.src = p.image; img.alt = p.title; img.loading = 'lazy'; art.append(img);
+      } else {
+        const kicker = document.createElement('small'); kicker.textContent = p.live ? 'LIVE PROJECT / ANIME' : p.category.toUpperCase() + ' / PROJECT';
+        const title = document.createElement('strong'); title.textContent = p.live ? 'ANIVERSE' : p.title;
+        const sub = document.createElement('span'); sub.textContent = p.live ? 'YOUR ANIME UNIVERSE' : 'AARAMBH DIGITAL SOLUTIONS';
+        art.append(kicker,title,sub);
+      }
+      const info = document.createElement('div'); info.className = 'portfolio-info';
+      const name = document.createElement('h3'); name.textContent = p.title;
+      const desc = document.createElement('p'); desc.textContent = p.description;
+      const cat = document.createElement('span'); cat.className = 'portfolio-category'; cat.textContent = p.category;
+      info.append(name,desc,cat);
+      if (p.link) {
+        const link = document.createElement('a'); link.href = p.link; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.className = 'portfolio-link'; link.textContent = 'View project ↗'; info.append(link);
+      }
+      card.append(art,info); grid.append(card);
+    });
+    document.getElementById('emptyProjects').hidden = shown.length !== 0;
   }
-  filterBar.addEventListener('click', event => {
-    const button = event.target.closest('[data-category]');
-    if (button) applyFilter(button.dataset.category);
+  tabs.addEventListener('click', e => {
+    const button = e.target.closest('[data-category]');
+    if (!button) return;
+    active = button.dataset.category;
+    tabs.querySelectorAll('[data-category]').forEach(b => b.classList.toggle('active', b === button));
+    render();
   });
-  manageButton.addEventListener('click', () => { form.hidden = !form.hidden; if (!form.hidden) form.scrollIntoView({behavior:'smooth',block:'nearest'}); });
-  document.getElementById('closeProjectForm').addEventListener('click', () => { form.hidden = true; });
-  function addProject(item) {
-    const card = document.createElement('article');
-    card.className = 'project-card added-project';
-    card.dataset.projectCategory = item.category;
-    const visual = document.createElement('div');
-    visual.className = 'project';
-    const tag = document.createElement('small'); tag.textContent = 'AARAMBH PROJECT';
-    const heading = document.createElement('h3'); heading.textContent = item.name;
-    const label = document.createElement('label'); label.textContent = 'VIEW PROJECT';
-    visual.append(tag, heading, label);
-    const meta = document.createElement('div'); meta.className = 'project-meta';
-    const name = document.createElement('b'); name.textContent = item.name;
-    const desc = document.createElement('span'); desc.textContent = item.description;
-    const category = document.createElement('span'); category.className = 'project-category-label'; category.textContent = item.category;
-    meta.append(name, desc, category);
-    if (item.link) {
-      const links = document.createElement('div'); links.className = 'project-links';
-      const link = document.createElement('a'); link.href = item.link; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Open website ↗';
-      links.append(link); meta.append(links);
-    }
-    card.append(visual,meta); grid.append(card);
-  }
-  let saved = [];
-  try { saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); if (!Array.isArray(saved)) saved = []; } catch (_) { saved = []; }
-  saved.forEach(addProject);
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const item = {
-      name: document.getElementById('newProjectName').value.trim(),
-      category: document.getElementById('newProjectCategory').value,
-      description: document.getElementById('newProjectDescription').value.trim(),
-      link: document.getElementById('newProjectLink').value.trim()
+  function closePanel(){panel.hidden=true;toggle.setAttribute('aria-expanded','false');}
+  toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)panel.scrollIntoView({behavior:'smooth',block:'nearest'});});
+  document.getElementById('managerClose').addEventListener('click',closePanel);
+  document.getElementById('managerCancel').addEventListener('click',closePanel);
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const item={
+      title:document.getElementById('projectTitle').value.trim(),
+      category:document.getElementById('projectCategory').value,
+      description:document.getElementById('projectDescription').value.trim(),
+      image:document.getElementById('projectImage').value.trim(),
+      link:document.getElementById('projectLink').value.trim()
     };
-    if (!item.name || !item.description) return;
-    saved.push(item);
+    if(!item.title||!item.description)return;
+    const stored=projects.slice(starterProjects.length).concat(item);
     try {
-      localStorage.setItem(storageKey, JSON.stringify(saved));
-      addProject(item);
-      form.reset();
-      document.getElementById('projectAdminMessage').textContent = 'Project added on this device.';
-      applyFilter('all');
-    } catch (_) {
-      document.getElementById('projectAdminMessage').textContent = 'Could not save. Browser storage may be full.';
-    }
+      localStorage.setItem(key,JSON.stringify(stored));
+      projects.push(item);active='All';
+      tabs.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category==='All'));
+      render();form.reset();closePanel();
+    } catch (_) { alert('Could not save this project in your browser storage.'); }
   });
+  render();
 })();
