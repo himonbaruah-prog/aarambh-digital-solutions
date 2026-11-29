@@ -17,6 +17,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const fallbackProjects = [
     {title:'AniVerse — Anime Discovery',category:'Entertainment',description:'A live anime discovery website with catalogue and watchlist features.',link:'https://himonbaruah-prog.github.io/anime-website/',image:''},
     {title:'Modern Storefront',category:'Websites',description:'Interactive sample shop with product cards and a working demo cart.',link:'https://himonbaruah-prog.github.io/aarambh-digital-solutions/demos/modern-storefront.html',image:''},
+    {title:'MIRAÉ Boutique — Fashion Store',category:'Business',description:'An elegant, mobile-friendly boutique showcase with collections, product enquiries and store information.',link:'https://himonbaruah-prog.github.io/aarambh-digital-solutions/demos/boutique-showcase.html',image:''},
     {title:'Greenleaf Local Business',category:'Business',description:'Sample local business site with services and enquiry form demo.',link:'https://himonbaruah-prog.github.io/aarambh-digital-solutions/demos/local-business.html',image:''},
     {title:'Form & Field Design Studio',category:'Design',description:'Interactive design portfolio with category filters and a copyable colour palette.',link:'https://himonbaruah-prog.github.io/aarambh-digital-solutions/demos/design-studio.html',image:''}
   ];
